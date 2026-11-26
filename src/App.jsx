@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import HeroSearch from './components/HeroSearch';
 import TopRecruiters from './components/TopRecruiters';
@@ -25,6 +25,22 @@ import {
   Clock
 } from 'lucide-react';
 
+const getTabFromLocation = () => {
+  if (typeof window === 'undefined') return 'jobs';
+  const path = window.location.pathname.toLowerCase();
+  if (path.startsWith('/blog')) return 'blog';
+  if (path.startsWith('/alumni')) return 'alumni';
+  if (path.startsWith('/analytics') || path.startsWith('/insights')) return 'analytics';
+  return 'jobs';
+};
+
+const getPathForTab = (tab) => {
+  if (tab === 'blog') return '/blog';
+  if (tab === 'alumni') return '/alumni';
+  if (tab === 'analytics') return '/analytics';
+  return '/';
+};
+
 export default function App() {
   const [jobs, setJobs] = useState(INITIAL_JOBS);
   const [savedJobIds, setSavedJobIds] = useState([]);
@@ -33,9 +49,27 @@ export default function App() {
   const [analyzingJob, setAnalyzingJob] = useState(null);
   const [mockInterviewJob, setMockInterviewJob] = useState(null);
   const [isAppliedDrawerOpen, setIsAppliedDrawerOpen] = useState(false);
-  const [currentTab, setCurrentTab] = useState('jobs'); // 'jobs' | 'alumni' | 'blog' | 'analytics'
+  const [currentTab, setCurrentTabState] = useState(getTabFromLocation); // 'jobs' | 'alumni' | 'blog' | 'analytics'
   const [isTpoMode, setIsTpoMode] = useState(false);
   const [toastMessage, setToastMessage] = useState(null);
+
+  const setCurrentTab = (tab) => {
+    setCurrentTabState(tab);
+    if (typeof window !== 'undefined') {
+      const targetPath = getPathForTab(tab);
+      if (window.location.pathname !== targetPath && !(tab === 'blog' && window.location.pathname.startsWith('/blog/'))) {
+        window.history.pushState({ tab }, '', targetPath);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentTabState(getTabFromLocation());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Alumni Connect State
   const [connectingAlumnus, setConnectingAlumnus] = useState(null);

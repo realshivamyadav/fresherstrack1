@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   BookOpen,
   Search,
@@ -24,7 +24,43 @@ export default function BlogPage({
   const [posts, setPosts] = useState(INITIAL_BLOG_POSTS);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [activePost, setActivePost] = useState(null);
+  const [activePost, setActivePost] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'blog' && parts[1]) {
+        return INITIAL_BLOG_POSTS.find((p) => p.slug === parts[1]) || null;
+      }
+    }
+    return null;
+  });
+
+  const handleOpenPost = (post) => {
+    setActivePost(post);
+    if (typeof window !== 'undefined' && post?.slug) {
+      window.history.pushState({ slug: post.slug }, '', `/blog/${post.slug}`);
+    }
+  };
+
+  const handleClosePost = () => {
+    setActivePost(null);
+    if (typeof window !== 'undefined' && window.location.pathname !== '/blog') {
+      window.history.pushState({ tab: 'blog' }, '', '/blog');
+    }
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      if (parts[0] === 'blog' && parts[1]) {
+        const match = posts.find((p) => p.slug === parts[1]);
+        setActivePost(match || null);
+      } else {
+        setActivePost(null);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [posts]);
   const [likedPostIds, setLikedPostIds] = useState([]);
   const [bookmarkedIds, setBookmarkedIds] = useState([]);
   const [isWriteModalOpen, setIsWriteModalOpen] = useState(false);
@@ -199,7 +235,7 @@ export default function BlogPage({
         {/* Featured Guide Card (Clean Typography Layout — No Images or Alumni Mentions) */}
         {selectedCategory === "All" && !searchQuery.trim() && featuredPost && (
           <div
-            onClick={() => setActivePost(featuredPost)}
+            onClick={() => handleOpenPost(featuredPost)}
             className="bg-white rounded-3xl border border-[#e7e7f1] p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-blue-300 transition-all duration-300 cursor-pointer group"
           >
             <div className="flex flex-col justify-between space-y-4">
@@ -280,7 +316,7 @@ export default function BlogPage({
               return (
                 <article
                   key={post.id}
-                  onClick={() => setActivePost(post)}
+                  onClick={() => handleOpenPost(post)}
                   className="bg-white rounded-3xl border border-[#e7e7f1] p-6 hover:shadow-[0_14px_32px_rgba(39,93,245,0.1)] hover:border-blue-300 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between group"
                 >
                   <div className="space-y-3.5">
@@ -363,7 +399,7 @@ export default function BlogPage({
       {activePost && (
         <div
           className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn"
-          onClick={() => setActivePost(null)}
+          onClick={handleClosePost}
         >
           <div
             className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-gray-200 flex flex-col"
@@ -376,7 +412,7 @@ export default function BlogPage({
                   {activePost.category}
                 </span>
                 <button
-                  onClick={() => setActivePost(null)}
+                  onClick={handleClosePost}
                   className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
                 >
                   <X className="w-4 h-4" />
