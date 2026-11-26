@@ -7,7 +7,7 @@ export default function AiResumeAnalyzerModal({ isOpen, onClose, job, studentPro
   const [activeTab, setActiveTab] = useState("upload"); // "upload" | "text"
   const [uploadedFile, setUploadedFile] = useState(null);
   const [resumeText, setResumeText] = useState(
-    `Harshil Patel | B.Tech Computer Science & Engineering (8.64 CGPA, 2026 Batch)\nCore Skills: Java, Python, C++, Data Structures, Algorithms, React.js, Node.js, SQL, Distributed Systems, Git.\nProjects: Full-stack Placement Intelligence Portal with React & Gemini AI; Real-time messaging service with WebSockets; Distributed cache simulation with Redis.\nCoursework: Operating Systems, Database Management Systems, Computer Networks, Object-Oriented Design.`
+    `Prateek Yadav | B.Tech Computer Science & Engineering (8.64 CGPA, 2026 Batch)\nCore Skills: Java, Python, C++, Data Structures, Algorithms, React.js, Node.js, SQL, Distributed Systems, Git.\nProjects: Full-stack Placement Intelligence Portal with React & Gemini AI; Real-time messaging service with WebSockets; Distributed cache simulation with Redis.\nCoursework: Operating Systems, Database Management Systems, Computer Networks, Object-Oriented Design.`
   );
   const [isParsingFile, setIsParsingFile] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -244,7 +244,7 @@ export default function AiResumeAnalyzerModal({ isOpen, onClose, job, studentPro
                 </label>
                 <button
                   onClick={() => setResumeText(
-                    `Harshil Patel | B.Tech CSE (8.64 CGPA, 2026 Batch)\nCore Skills: Java, Python, C++, Data Structures, Algorithms, React.js, SQL, Git.\nProjects: Full-stack E-commerce portal with React & Node.js; Real-time chat application with WebSockets; Distributed caching simulation with Redis.\nCoursework: Operating Systems, Database Management, Computer Networks, OOP.`
+                    `Prateek Yadav | B.Tech CSE (8.64 CGPA, 2026 Batch)\nCore Skills: Java, Python, C++, Data Structures, Algorithms, React.js, SQL, Git.\nProjects: Full-stack E-commerce portal with React & Node.js; Real-time chat application with WebSockets; Distributed caching simulation with Redis.\nCoursework: Operating Systems, Database Management, Computer Networks, OOP.`
                   )}
                   className="text-[11px] font-semibold text-blue-600 hover:underline flex items-center gap-1"
                 >

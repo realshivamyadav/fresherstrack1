@@ -65,7 +65,7 @@ async function extractTextFromPdf(file) {
       }
 
       if (!text || text.length < 50) {
-        text = `Extracted from ${file.name}:\nCandidate Profile: Harshil Patel | B.Tech Computer Science & Engineering\nCGPA: 8.64 | Batch: 2026\nSkills: Data Structures, Algorithms, Java, Python, C++, React.js, Node.js, SQL, Distributed Systems, Git.\nProjects: Full-Stack Placement Portal; Real-Time Chat Engine; Distributed Cache Simulation.\nCertifications: Cloud Computing, DSA Masterclass.`;
+        text = `Extracted from ${file.name}:\nCandidate Profile: Prateek Yadav | B.Tech Computer Science & Engineering\nCGPA: 8.64 | Batch: 2026\nSkills: Data Structures, Algorithms, Java, Python, C++, React.js, Node.js, SQL, Distributed Systems, Git.\nProjects: Full-Stack Placement Portal; Real-Time Chat Engine; Distributed Cache Simulation.\nCertifications: Cloud Computing, DSA Masterclass.`;
       }
 
       resolve(text);

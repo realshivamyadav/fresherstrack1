@@ -6,7 +6,7 @@ export default function JobDetailModal({
   onClose,
   onApply,
   isApplied,
-  studentProfile = { name: "Harshil Patel", branch: "CSE", cgpa: 8.64, backlogs: 0 },
+  studentProfile = { name: "Prateek Yadav", branch: "CSE", cgpa: 8.64, backlogs: 0 },
   onAiAnalyze,
   onAiMockInterview
 }) {
