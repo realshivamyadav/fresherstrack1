@@ -43,7 +43,7 @@ export default function AlumniConnectModal({
     "This Saturday • 5:00 PM IST",
     "This Sunday • 11:30 AM IST",
     "Next Wednesday • 7:30 PM IST",
-    "Async Chat / LinkedIn DM"
+    "Async Chat / Campus Email"
   ];
 
   const defaultMessageTemplate = `Hi ${alumnus.name.split(" ")[0]},\n\nI'm ${studentProfile.name}, a ${studentProfile.batch} batch B.Tech ${studentProfile.branch} student (${studentProfile.cgpa} CGPA) from campus. Your journey to ${alumnus.company} (${alumnus.role}) is truly inspiring!\n\nI'm reaching out for ${purpose.toLowerCase()} as I prepare for upcoming ${alumnus.company} and Super Dream placement drives. Would love to connect for a quick 15-minute chat (${selectedSlot}) if your schedule permits.\n\nWarm regards,\n${studentProfile.name}`;

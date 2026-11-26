@@ -66,11 +66,11 @@ function AlumniCard({ achiever, isConnected, onConnect }) {
       </div>
 
       {/* Direct Alumni Connect Action Bar */}
-      <div className="pt-3 mt-1 border-t border-gray-100 flex items-center gap-2">
+      <div className="pt-3 mt-1 border-t border-gray-100 flex items-center">
         {isConnected ? (
           <button
             onClick={() => onConnect(achiever)}
-            className="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition"
+            className="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition"
           >
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             <span>Connected • Message</span>
@@ -78,22 +78,12 @@ function AlumniCard({ achiever, isConnected, onConnect }) {
         ) : (
           <button
             onClick={() => onConnect(achiever)}
-            className="flex-1 py-2 px-3 rounded-xl bg-[#00569c] hover:bg-[#b31b1b] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors duration-200"
+            className="w-full py-2 px-3 rounded-xl bg-[#00569c] hover:bg-[#b31b1b] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors duration-200"
           >
             <MessageSquarePlus className="w-3.5 h-3.5" />
             <span>Connect with Alumni</span>
           </button>
         )}
-
-        <a
-          href={achiever.linkedinUrl}
-          target="_blank"
-          rel="noreferrer"
-          title={`Connect with ${achiever.name} on LinkedIn`}
-          className="p-2 rounded-xl border border-gray-200 text-gray-500 hover:text-[#00569c] hover:border-[#00569c] hover:bg-blue-50 transition"
-        >
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
       </div>
     </div>
   );

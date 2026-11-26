@@ -544,9 +544,9 @@ export default function App() {
             <div>
               <h4 className="font-bold text-gray-900 mb-3 uppercase tracking-wider text-[11px]">TPO Cell Contact</h4>
               <ul className="space-y-2">
-                <li>Email: <strong>placement@campus.edu</strong></li>
-                <li>Support: <strong>+91 80-2856-9900</strong></li>
-                <li>Placement Hall, Block-C, Campus</li>
+                <li>Email: <strong>E23CSEU1770@bennett.edu.in, e23cseu1764@bennett.edu.in</strong></li>
+                <li>Support: <strong>+91 63920 10084</strong></li>
+                <li>Plot Nos. 8–11, TechZone II, Greater Noida – 201310, Uttar Pradesh, India</li>
                 <li>Timings: Mon - Sat 9:00 AM - 6:00 PM</li>
               </ul>
             </div>
@@ -554,10 +554,10 @@ export default function App() {
 
           <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-gray-800 text-sm">FreshersTrack • PlacementHub</span>
+              <span className="font-extrabold text-gray-800 text-sm">FreshersTrack</span>
               <span>• Official Campus Career, Alumni & Training Portal</span>
             </div>
-            <span>© 2026 PlacementHub Campus Career Portal. All rights reserved.</span>
+            <span>© 2026 FreshersTrack Campus Career Portal. All rights reserved.</span>
           </div>
         </div>
       </footer>

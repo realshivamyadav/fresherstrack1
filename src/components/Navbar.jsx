@@ -56,7 +56,7 @@ export default function Navbar({
             </span>
           </div>
           <div className="hidden md:flex items-center gap-4 text-slate-300 shrink-0">
-            <span>TPO Helpline: <strong>+91 80-2856-9900</strong></span>
+            <span>TPO Helpline: <strong>+91 63920 10084</strong></span>
             <span>|</span>
             <button
               onClick={() => setIsTpoMode(!isTpoMode)}

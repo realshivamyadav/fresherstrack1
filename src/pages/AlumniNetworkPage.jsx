@@ -74,7 +74,7 @@ export default function AlumniNetworkPage({
                     {studentProfile?.name || "Prateek Yadav"}'s Active Alumni Mentorship Requests ({connectionRequests.length})
                   </h3>
                   <p className="text-xs text-emerald-700">
-                    Alumni notifications are delivered via campus email & LinkedIn integration
+                    Alumni notifications are delivered via official campus email
                   </p>
                 </div>
               </div>
@@ -281,10 +281,10 @@ export default function AlumniNetworkPage({
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="mt-5 pt-3 border-t border-gray-100 flex items-center gap-2">
+                  <div className="mt-5 pt-3 border-t border-gray-100 flex items-center">
                     <button
                       onClick={() => onSelectAlumnus(alum)}
-                      className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition ${
+                      className={`w-full py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition ${
                         isConnected
                           ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100'
                           : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
@@ -302,16 +302,6 @@ export default function AlumniNetworkPage({
                         </>
                       )}
                     </button>
-
-                    <a
-                      href={alum.linkedinUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2.5 rounded-xl border border-gray-200 text-gray-500 hover:text-blue-600 hover:border-blue-300 transition"
-                      title="LinkedIn Profile"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
                   </div>
                 </div>
               );
